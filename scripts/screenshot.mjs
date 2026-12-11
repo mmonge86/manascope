@@ -7,8 +7,8 @@ const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 await page.goto(url)
-await page.getByRole('button', { name: 'Mazo de ejemplo' }).click()
-await page.getByRole('button', { name: 'Analizar' }).click()
+await page.getByRole('button', { name: 'Sample deck' }).click()
+await page.getByRole('button', { name: 'Analyze' }).click()
 await page.locator('.recharts-wrapper').first().waitFor()
 await page.waitForLoadState('networkidle')
 // Let chart animations finish.

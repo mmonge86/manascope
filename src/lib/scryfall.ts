@@ -69,7 +69,7 @@ export async function fetchCollection(
       // Scryfall's name lookup rejects full split names ("Wear // Tear"); the first half works.
       body: JSON.stringify({ identifiers: batch.map((name) => ({ name: name.split(' // ')[0] })) }),
     })
-    if (!res.ok) throw new Error(`Scryfall respondió ${res.status}`)
+    if (!res.ok) throw new Error(`Scryfall responded with ${res.status}`)
     const json = (await res.json()) as CollectionResponse
     for (const card of json.data) {
       for (const alias of cardAliases(card)) byAlias.set(alias, card)

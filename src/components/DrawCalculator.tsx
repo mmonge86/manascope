@@ -24,24 +24,24 @@ export function DrawCalculator({ entries, stats }: { entries: ResolvedEntry[]; s
 
   return (
     <Panel
-      title="Calculadora de robo"
-      subtitle="¿Qué tan probable es tener esa carta cuando la necesitas?"
+      title="Draw calculator"
+      subtitle="How likely are you to have that card when you need it?"
     >
       <div className="grid grid-cols-2 gap-3">
         <label className="col-span-2 flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
-          Carta
+          Card
           <select className={input} value={selected} onChange={(e) => setSelected(e.target.value)}>
             {main.map((e) => (
               <option key={e.name} value={e.name}>
                 {e.quantity}× {e.card.name}
               </option>
             ))}
-            <option value={CUSTOM}>Personalizado…</option>
+            <option value={CUSTOM}>Custom…</option>
           </select>
         </label>
         {selected === CUSTOM && (
           <label className="col-span-2 flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
-            Copias en el mazo
+            Copies in deck
             <input
               type="number"
               min={0}
@@ -53,7 +53,7 @@ export function DrawCalculator({ entries, stats }: { entries: ResolvedEntry[]; s
           </label>
         )}
         <label className="flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
-          Al menos
+          At least
           <input
             type="number"
             min={1}
@@ -64,7 +64,7 @@ export function DrawCalculator({ entries, stats }: { entries: ResolvedEntry[]; s
           />
         </label>
         <label className="flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
-          Para el turno
+          By turn
           <input
             type="number"
             min={1}
@@ -83,15 +83,15 @@ export function DrawCalculator({ entries, stats }: { entries: ResolvedEntry[]; s
             onClick={() => setOnThePlay(play)}
             className={`rounded-md px-3 py-1 ${onThePlay === play ? 'bg-neutral-700 text-white' : 'text-[var(--text-secondary)]'}`}
           >
-            {play ? 'Empezando' : 'Robando'}
+            {play ? 'On the play' : 'On the draw'}
           </button>
         ))}
       </div>
       <div className="mt-4 rounded-lg bg-neutral-900 p-4">
         <p className="text-3xl font-semibold tabular-nums">{pct(p)}</p>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          de ver al menos {wanted} de {copies} copias entre {seen} cartas (turno {turn},{' '}
-          {onThePlay ? 'empezando' : 'robando'})
+          to see at least {wanted} of {copies} copies in {seen} cards (turn {turn},{' '}
+          {onThePlay ? 'on the play' : 'on the draw'})
         </p>
       </div>
     </Panel>

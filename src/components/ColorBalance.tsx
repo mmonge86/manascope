@@ -5,26 +5,26 @@ import { Legend, Panel } from './Panel'
 const PIPS = 'var(--series-1)'
 const SOURCES = 'var(--series-2)'
 
-const COLOR_NAMES = { W: 'Blanco', U: 'Azul', B: 'Negro', R: 'Rojo', G: 'Verde' } as const
+const COLOR_NAMES = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' } as const
 
 export function ColorBalance({ stats }: { stats: DeckStats }) {
   const totalPips = stats.colors.reduce((a, c) => a + c.pips, 0)
   if (!stats.colors.length) {
     return (
-      <Panel title="Balance de colores">
-        <p className="text-sm text-[var(--text-secondary)]">Mazo incoloro.</p>
+      <Panel title="Color balance">
+        <p className="text-sm text-[var(--text-secondary)]">Colorless deck.</p>
       </Panel>
     )
   }
   return (
     <Panel
-      title="Balance de colores"
-      subtitle="% de símbolos de maná que pide cada color vs. % de tierras que lo producen"
+      title="Color balance"
+      subtitle="Share of mana symbols each color demands vs. share of lands that produce it"
     >
       <Legend
         items={[
-          { label: 'Demanda (símbolos)', color: PIPS },
-          { label: 'Fuentes (tierras)', color: SOURCES },
+          { label: 'Demand (symbols)', color: PIPS },
+          { label: 'Sources (lands)', color: SOURCES },
         ]}
       />
       <ul className="mt-4 flex flex-col gap-4">
@@ -41,12 +41,12 @@ export function ColorBalance({ stats }: { stats: DeckStats }) {
                 <Bar
                   value={demand}
                   color={PIPS}
-                  label={`${c.pips} símbolos · ${(demand * 100).toFixed(0)}%`}
+                  label={`${c.pips} symbols · ${(demand * 100).toFixed(0)}%`}
                 />
                 <Bar
                   value={supply}
                   color={SOURCES}
-                  label={`${c.sources} de ${stats.lands} tierras · ${(supply * 100).toFixed(0)}%`}
+                  label={`${c.sources} of ${stats.lands} lands · ${(supply * 100).toFixed(0)}%`}
                 />
               </div>
             </li>

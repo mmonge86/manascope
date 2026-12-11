@@ -31,13 +31,13 @@ export function OpeningHand({ stats }: { stats: DeckStats }) {
 
   return (
     <Panel
-      title="Mano inicial y caídas de tierra"
-      subtitle={`Probabilidad hipergeométrica con ${K} tierras en ${N} cartas`}
+      title="Opening hand & land drops"
+      subtitle={`Hypergeometric odds with ${K} lands in ${N} cards`}
     >
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
           <p className="text-xs text-[var(--text-secondary)]">
-            Probabilidad de {KEEP_MIN}–{KEEP_MAX} tierras en 7 cartas
+            Chance of {KEEP_MIN}–{KEEP_MAX} lands in 7 cards
           </p>
           <p className="text-3xl font-semibold tabular-nums">{pct(keepable)}</p>
           <div className="mt-3 h-44">
@@ -63,8 +63,8 @@ export function OpeningHand({ stats }: { stats: DeckStats }) {
                     const d = payload[0].payload as (typeof dist)[number]
                     return (
                       <TooltipBox
-                        title={`${d.lands} tierra${d.lands === 1 ? '' : 's'} en mano`}
-                        rows={[{ label: 'Probabilidad', value: pct(d.p) }]}
+                        title={`${d.lands} land${d.lands === 1 ? '' : 's'} in hand`}
+                        rows={[{ label: 'Probability', value: pct(d.p) }]}
                       />
                     )
                   }}
@@ -78,21 +78,20 @@ export function OpeningHand({ stats }: { stats: DeckStats }) {
             </ResponsiveContainer>
           </div>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Eje X: tierras en la mano inicial. Barras sólidas = rango jugable.
+            X axis: lands in the opening hand. Solid bars = keepable range.
           </p>
         </div>
 
         <div>
           <p className="mb-2 text-xs text-[var(--text-secondary)]">
-            Probabilidad de haber jugado una tierra cada turno (al menos <em>N</em> tierras vistas
-            en el turno <em>N</em>)
+            Chance of hitting every land drop (at least <em>N</em> lands seen by turn <em>N</em>)
           </p>
           <table className="w-full text-sm tabular-nums">
             <thead className="text-xs text-[var(--text-secondary)]">
               <tr className="border-b border-neutral-800">
-                <th className="py-1.5 text-left font-normal">Turno</th>
-                <th className="py-1.5 text-right font-normal">Empezando</th>
-                <th className="py-1.5 text-right font-normal">Robando</th>
+                <th className="py-1.5 text-left font-normal">Turn</th>
+                <th className="py-1.5 text-right font-normal">On the play</th>
+                <th className="py-1.5 text-right font-normal">On the draw</th>
               </tr>
             </thead>
             <tbody>

@@ -27,8 +27,7 @@ export default function App() {
           Mana<span className="text-[var(--series-1)]">scope</span>
         </h1>
         <p className="text-sm text-[var(--text-secondary)]">
-          Pega tu decklist de Magic: The Gathering y obtén su curva, balance de colores y
-          probabilidades de robo.
+          Paste a Magic: The Gathering decklist to see its mana curve, color balance and draw odds.
         </p>
       </header>
 
@@ -48,7 +47,7 @@ export default function App() {
               role="alert"
               className="rounded-lg border border-red-900 bg-red-950/40 p-3 text-sm text-red-200"
             >
-              No se pudo consultar Scryfall: {error.message}
+              Could not reach Scryfall: {error.message}
             </p>
           )}
           {analysis?.missing.length ? (
@@ -56,7 +55,7 @@ export default function App() {
               role="status"
               className="rounded-lg border border-amber-900 bg-amber-950/40 p-3 text-sm text-amber-200"
             >
-              ⚠ No se encontraron: {analysis.missing.map((m) => m.name).join(', ')}
+              ⚠ Not found: {analysis.missing.map((m) => m.name).join(', ')}
             </p>
           ) : null}
 
@@ -80,7 +79,7 @@ export default function App() {
           ) : (
             !isFetching && (
               <div className="grid h-80 place-items-center rounded-xl border border-dashed border-neutral-800 text-sm text-[var(--text-secondary)]">
-                Pega una lista o carga el mazo de ejemplo para empezar.
+                Paste a decklist or load the sample deck to get started.
               </div>
             )
           )}
@@ -88,12 +87,12 @@ export default function App() {
       </div>
 
       <footer className="mt-12 text-xs text-[var(--text-secondary)]">
-        Datos e imágenes de{' '}
+        Card data and images from{' '}
         <a className="underline" href="https://scryfall.com">
           Scryfall
         </a>
-        . Manascope es contenido de fans no oficial permitido por la Política de Contenido de Fans.
-        No está aprobado ni respaldado por Wizards of the Coast.
+        . Manascope is unofficial Fan Content permitted under the Fan Content Policy. Not
+        approved/endorsed by Wizards of the Coast.
       </footer>
     </div>
   )

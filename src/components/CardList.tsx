@@ -4,15 +4,15 @@ import { ManaCost } from './ManaCost'
 import { Panel } from './Panel'
 
 const TYPE_LABELS: Record<string, string> = {
-  Creature: 'Criaturas',
+  Creature: 'Creatures',
   Planeswalker: 'Planeswalkers',
-  Battle: 'Batallas',
-  Instant: 'Instantáneos',
-  Sorcery: 'Conjuros',
-  Artifact: 'Artefactos',
-  Enchantment: 'Encantamientos',
-  Land: 'Tierras',
-  Other: 'Otros',
+  Battle: 'Battles',
+  Instant: 'Instants',
+  Sorcery: 'Sorceries',
+  Artifact: 'Artifacts',
+  Enchantment: 'Enchantments',
+  Land: 'Lands',
+  Other: 'Other',
 }
 
 const imageOf = (e: ResolvedEntry) =>
@@ -32,7 +32,7 @@ export function CardList({ entries }: { entries: ResolvedEntry[] }) {
   const shown = preview ?? main[0]
 
   return (
-    <Panel title="Lista" subtitle="Pasa el cursor por una carta para verla">
+    <Panel title="Decklist" subtitle="Hover a card to preview it">
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_200px]">
         <div className="columns-[13rem] gap-6">
           {groups.map((g, i) => {

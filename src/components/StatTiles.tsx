@@ -2,17 +2,17 @@ import type { DeckStats } from '../lib/stats'
 
 export function StatTiles({ stats }: { stats: DeckStats }) {
   const tiles = [
-    { label: 'Cartas (main)', value: stats.totalCards },
+    { label: 'Cards (main deck)', value: stats.totalCards },
     {
-      label: 'Tierras',
+      label: 'Lands',
       value: stats.lands,
-      hint: `${((stats.lands / stats.totalCards) * 100).toFixed(0)}% del mazo`,
+      hint: `${((stats.lands / stats.totalCards) * 100).toFixed(0)}% of the deck`,
     },
-    { label: 'No-tierras', value: stats.nonLands },
+    { label: 'Nonlands', value: stats.nonLands },
     {
-      label: 'Valor de maná promedio',
+      label: 'Average mana value',
       value: stats.averageMv.toFixed(2),
-      hint: 'sin contar tierras',
+      hint: 'excluding lands',
     },
   ]
   return (

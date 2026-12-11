@@ -8,11 +8,11 @@ const OTHER = 'var(--series-2)'
 
 export function ManaCurveChart({ curve }: { curve: CurveBucket[] }) {
   return (
-    <Panel title="Curva de maná" subtitle="Cartas no-tierra por valor de maná">
+    <Panel title="Mana curve" subtitle="Nonland cards by mana value">
       <Legend
         items={[
-          { label: 'Criaturas', color: CREATURES },
-          { label: 'Otros hechizos', color: OTHER },
+          { label: 'Creatures', color: CREATURES },
+          { label: 'Other spells', color: OTHER },
         ]}
       />
       <div className="mt-3 h-56">
@@ -38,10 +38,10 @@ export function ManaCurveChart({ curve }: { curve: CurveBucket[] }) {
                 const d = payload[0].payload as CurveBucket
                 return (
                   <TooltipBox
-                    title={`Valor de maná ${label}`}
+                    title={`Mana value ${label}`}
                     rows={[
-                      { label: 'Criaturas', value: d.creatures, color: CREATURES },
-                      { label: 'Otros', value: d.other, color: OTHER },
+                      { label: 'Creatures', value: d.creatures, color: CREATURES },
+                      { label: 'Other', value: d.other, color: OTHER },
                       { label: 'Total', value: d.creatures + d.other },
                     ]}
                   />
