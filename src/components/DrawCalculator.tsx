@@ -27,8 +27,8 @@ export function DrawCalculator({ entries, stats }: { entries: ResolvedEntry[]; s
       title="Calculadora de robo"
       subtitle="¿Qué tan probable es tener esa carta cuando la necesitas?"
     >
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
+      <div className="grid grid-cols-2 gap-3">
+        <label className="col-span-2 flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
           Carta
           <select className={input} value={selected} onChange={(e) => setSelected(e.target.value)}>
             {main.map((e) => (
@@ -40,7 +40,7 @@ export function DrawCalculator({ entries, stats }: { entries: ResolvedEntry[]; s
           </select>
         </label>
         {selected === CUSTOM && (
-          <label className="flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
+          <label className="col-span-2 flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
             Copias en el mazo
             <input
               type="number"

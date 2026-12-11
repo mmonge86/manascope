@@ -67,15 +67,15 @@ export default function App() {
                 <ManaCurveChart curve={analysis.stats.curve} />
                 <ColorBalance stats={analysis.stats} />
               </div>
-              <OpeningHand stats={analysis.stats} />
-              <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+              <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+                <OpeningHand stats={analysis.stats} />
                 <DrawCalculator
                   key={analysis.resolved.map((e) => e.name).join()}
                   entries={analysis.resolved}
                   stats={analysis.stats}
                 />
-                <CardList entries={analysis.resolved} />
               </div>
+              <CardList entries={analysis.resolved} />
             </>
           ) : (
             !isFetching && (

@@ -34,7 +34,7 @@ export function CardList({ entries }: { entries: ResolvedEntry[] }) {
   return (
     <Panel title="Lista" subtitle="Pasa el cursor por una carta para verla">
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_200px]">
-        <div className="columns-1 gap-6 sm:columns-2">
+        <div className="columns-[13rem] gap-6">
           {groups.map((g, i) => {
             const isSide = i === groups.length - 1 && side.length > 0
             const label = isSide ? 'Sideboard' : TYPE_LABELS[g.type]

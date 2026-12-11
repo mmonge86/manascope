@@ -6,7 +6,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![React](https://img.shields.io/badge/React-19-61dafb)
 
-<!-- TODO: agrega una captura o GIF en docs/screenshot.png -->
+![Manascope analizando un mazo de Boros Burn](docs/screenshot.png)
 
 ## Funcionalidades
 
@@ -27,6 +27,7 @@
 | Estado de servidor | TanStack Query |
 | Gráficas | Recharts |
 | Tests | Vitest |
+| Captura del README | Playwright (script reproducible) |
 | Lint / formato | oxlint + Prettier |
 | CI | GitHub Actions |
 
@@ -61,6 +62,7 @@ npm run dev        # http://localhost:5173
 npm test           # Vitest
 npm run typecheck
 npm run lint
+npm run screenshot # regenera docs/screenshot.png (requiere npm run dev y Chrome)
 ```
 
 ## Roadmap
