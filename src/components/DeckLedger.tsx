@@ -1,11 +1,17 @@
 import type { DeckStats } from '../lib/stats'
 
 /** The deck's headline numbers as one ruled strip, like a score line, not four boxes. */
-export function DeckLedger({ stats }: { stats: DeckStats }) {
+export function DeckLedger({ stats, commanders = 0 }: { stats: DeckStats; commanders?: number }) {
   const landShare = Math.round((stats.lands / stats.totalCards) * 100)
+  const pile = commanders ? 'library' : 'deck'
   const items = [
-    { value: stats.totalCards, label: 'cards in the main deck' },
-    { value: stats.lands, label: `lands, ${landShare}% of the deck` },
+    {
+      value: stats.totalCards,
+      label: commanders
+        ? `cards in the library, plus ${commanders === 1 ? 'the commander' : `${commanders} commanders`}`
+        : 'cards in the main deck',
+    },
+    { value: stats.lands, label: `lands, ${landShare}% of the ${pile}` },
     { value: stats.nonLands, label: 'nonland cards' },
     { value: stats.averageMv.toFixed(2), label: 'average mana value' },
   ]

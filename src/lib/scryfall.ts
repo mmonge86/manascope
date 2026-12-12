@@ -2,6 +2,7 @@ export interface CardFace {
   name: string
   mana_cost?: string
   type_line?: string
+  oracle_text?: string
   image_uris?: { small: string; normal: string }
 }
 
@@ -14,6 +15,9 @@ export interface ScryfallCard {
   colors?: string[]
   color_identity: string[]
   produced_mana?: string[]
+  oracle_text?: string
+  /** Format legality, e.g. { commander: 'legal' | 'not_legal' | 'banned' | 'restricted' }. */
+  legalities?: Record<string, string>
   image_uris?: { small: string; normal: string }
   card_faces?: CardFace[]
   scryfall_uri: string

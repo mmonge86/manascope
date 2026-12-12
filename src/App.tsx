@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CardStacks } from './components/CardStacks'
+import { CommandZone } from './components/CommandZone'
 import { ColorBalance } from './components/ColorBalance'
 import { DeckInput } from './components/DeckInput'
 import { DeckLedger } from './components/DeckLedger'
@@ -63,17 +64,22 @@ export default function App() {
 
           {analysis && analysis.stats.totalCards > 0 ? (
             <>
-              <DeckLedger stats={analysis.stats} />
+              {analysis.commander && <CommandZone report={analysis.commander} />}
+              <DeckLedger
+                stats={analysis.stats}
+                commanders={analysis.commander?.commanders.length ?? 0}
+              />
               <div className="grid gap-9 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-8">
                 <ManaCurveChart curve={analysis.stats.curve} />
                 <ColorBalance stats={analysis.stats} />
               </div>
               <div className="grid gap-9 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] xl:gap-8">
-                <OpeningHand stats={analysis.stats} />
+                <OpeningHand stats={analysis.stats} multiplayer={!!analysis.commander} />
                 <DrawCalculator
                   key={analysis.resolved.map((e) => e.name).join()}
                   entries={analysis.resolved}
                   stats={analysis.stats}
+                  multiplayer={!!analysis.commander}
                 />
               </div>
               <CardStacks entries={analysis.resolved} />

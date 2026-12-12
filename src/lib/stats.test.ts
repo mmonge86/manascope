@@ -73,9 +73,19 @@ describe('computeStats', () => {
     entry(mountain, 8),
     entry(foundry, 2),
     entry(bolt, 3, 'sideboard'),
+    entry(
+      card({
+        name: 'Krenko',
+        cmc: 3,
+        mana_cost: '{2}{R}',
+        type_line: 'Legendary Creature — Goblin',
+      }),
+      1,
+      'commander',
+    ),
   ])
 
-  it('excludes the sideboard', () => {
+  it('counts only the library: no sideboard, no commander', () => {
     expect(stats.totalCards).toBe(21)
     expect(stats.lands).toBe(10)
     expect(stats.nonLands).toBe(11)
@@ -96,5 +106,18 @@ describe('computeStats', () => {
       { color: 'W', pips: 2, sources: 2 },
       { color: 'R', pips: 10, sources: 10 },
     ])
+  })
+
+  it('counts only sources inside the commander identity when given one', () => {
+    const tower = card({
+      name: 'Command Tower',
+      type_line: 'Land',
+      produced_mana: ['W', 'U', 'B', 'R', 'G'],
+    })
+    const commanderStats = computeStats(
+      [entry(bolt, 1), entry(tower, 1), entry(mountain, 1)],
+      ['R'],
+    )
+    expect(commanderStats.colors).toEqual([{ color: 'R', pips: 1, sources: 2 }])
   })
 })

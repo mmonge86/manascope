@@ -25,7 +25,7 @@ const byCurve = (a: ResolvedEntry, b: ResolvedEntry) =>
 
 /** The signature element: the deck as overlapping stacks of real cards, one per card type. */
 export function CardStacks({ entries }: { entries: ResolvedEntry[] }) {
-  const main = entries.filter((e) => e.section !== 'sideboard')
+  const main = entries.filter((e) => e.section === 'main')
   const side = entries.filter((e) => e.section === 'sideboard')
 
   const stacks: { key: string; label: string; cards: ResolvedEntry[] }[] = [

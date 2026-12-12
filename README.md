@@ -10,11 +10,12 @@
 
 ## Features
 
-- **Decklist parser**: reads Arena, MTGO, Moxfield and Archidekt exports (sections, `SB:` prefixes, set codes, foil markers, split cards).
+- **Decklist parser**: reads Arena, MTGO, Moxfield and Archidekt exports (sections, `SB:` prefixes, set codes, foil markers, Archidekt categories, split cards).
+- **Commander**: finds the commander (a `Commander` section, `*CMDR*` or Archidekt's `[Commander]` tag, or MTGO's lone sideboard card) and checks the deck against the format: 100 cards, one or two commanders that can lead, singleton (basics and "any number of" cards excepted), color identity and the banned list. Every rule that fails names the cards to fix.
 - **Real card data** from the [Scryfall API](https://scryfall.com/docs/api), fetched in batches of 75 with the request delay Scryfall's usage guidelines ask for.
 - **Mana curve**, with creatures and other spells shown separately.
-- **Color balance**: compares the mana symbols each color demands with the lands that produce it.
-- **Opening hand**: hypergeometric distribution of lands in 7 cards, and the chance of hitting every land drop on the play and on the draw.
+- **Color balance**: compares the mana symbols each color demands with the lands that produce it. In Commander a land only counts for the colors in the commander's identity, since any other color it makes comes out colorless.
+- **Opening hand**: hypergeometric distribution of lands in 7 cards, and the chance of hitting every land drop on the play and on the draw. For Commander the odds run on the 99-card library, and the draw calculator starts on the draw, since in multiplayer nobody skips their first draw.
 - **Draw calculator**: the probability of having at least *k* copies of a card by turn *T*.
 - **The deck in stacks**: overlapping stacks of real card images by type. Hover or tab to a card to lift it out.
 
@@ -40,6 +41,7 @@ src/
 │   ├── decklist.ts       # text → DeckEntry[]
 │   ├── scryfall.ts       # batched HTTP client + alias resolution
 │   ├── stats.ts          # curve, card types, color demand vs. supply
+│   ├── commander.ts      # Commander deck-building rules and color identity
 │   └── hypergeometric.ts # combinatorics and probabilities
 ├── hooks/
 │   └── useDeckAnalysis.ts  # wires parser + Scryfall + stats through TanStack Query
@@ -53,6 +55,7 @@ src/
 - **Alias resolution.** Scryfall returns the canonical name (`Fire // Ice`) even when you ask for a single face (`Fire`). Each card is indexed under every name it can go by, so it maps back to the original decklist line.
 - **The query key is the sorted set of card names.** Changing quantities or line order doesn't hit the API again (`staleTime: Infinity`, since card data doesn't change).
 - **Injectable `fetch`.** `fetchCollection(names, fetchImpl)` lets the HTTP client be tested without global mocks.
+- **Commander rules come from card data, not lists.** Whether a card can lead, how many copies are allowed ("A deck can have any number of cards named…", Seven Dwarves' seven) and its legality are read from Scryfall's oracle text and `legalities`, so new cards work without updating the app. Partner pairings aren't checked yet: two commanders are accepted if both can lead.
 - **Multiplicative binomial coefficient**, so large factorials never overflow (`60!` ≈ 8·10⁸¹).
 
 ### Visual direction
@@ -90,7 +93,7 @@ npm run screenshot # regenerates docs/screenshot.png (needs npm run dev and Chro
 
 - [ ] Share a deck via URL
 - [ ] Opening-hand simulator (London mulligan)
-- [ ] Commander support (100 cards, color identity)
+- [x] Commander support (100 cards, color identity, singleton, banned list)
 - [ ] Deck price (Scryfall already provides the data)
 
 ## License

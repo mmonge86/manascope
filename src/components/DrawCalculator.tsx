@@ -6,13 +6,20 @@ import { Zone } from './Zone'
 
 const CUSTOM = '__custom__'
 
-export function DrawCalculator({ entries, stats }: { entries: ResolvedEntry[]; stats: DeckStats }) {
-  const main = entries.filter((e) => e.section !== 'sideboard')
+interface Props {
+  entries: ResolvedEntry[]
+  stats: DeckStats
+  /** Multiplayer Commander: nobody skips their first draw, so start on the draw. */
+  multiplayer?: boolean
+}
+
+export function DrawCalculator({ entries, stats, multiplayer = false }: Props) {
+  const main = entries.filter((e) => e.section === 'main')
   const [selected, setSelected] = useState(main[0]?.name ?? CUSTOM)
   const [customCopies, setCustomCopies] = useState(4)
   const [wanted, setWanted] = useState(1)
   const [turn, setTurn] = useState(3)
-  const [onThePlay, setOnThePlay] = useState(true)
+  const [onThePlay, setOnThePlay] = useState(!multiplayer)
 
   const copies =
     selected === CUSTOM ? customCopies : (main.find((e) => e.name === selected)?.quantity ?? 0)
@@ -87,8 +94,8 @@ export function DrawCalculator({ entries, stats }: { entries: ResolvedEntry[]; s
       </div>
       <p className="mt-5 font-display text-5xl leading-none font-semibold tabular-nums">{pct(p)}</p>
       <p className="mt-1.5 text-lichen">
-        to see at least {wanted} of {copies} copies in {seen} cards, by turn {turn}{' '}
-        {onThePlay ? 'on the play' : 'on the draw'}.
+        to see {copies === 1 ? 'your one copy' : `at least ${wanted} of ${copies} copies`} in {seen}{' '}
+        cards, by turn {turn} {onThePlay ? 'on the play' : 'on the draw'}.
       </p>
     </Zone>
   )

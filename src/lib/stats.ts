@@ -64,8 +64,16 @@ export interface DeckStats {
 
 export const MAX_CURVE_BUCKET = 7
 
-export function computeStats(entries: ResolvedEntry[]): DeckStats {
-  const main = entries.filter((e) => e.section !== 'sideboard')
+/**
+ * Stats for the cards you draw from: the main deck. The sideboard and the commander
+ * (which starts in the command zone, not the library) are left out.
+ *
+ * Pass the commander's color identity to count only the colors a land can really make:
+ * in Commander, mana outside the identity comes out colorless (rule 903.4f), so a
+ * Command Tower in a mono-red deck is a red source only.
+ */
+export function computeStats(entries: ResolvedEntry[], identity?: readonly Color[]): DeckStats {
+  const main = entries.filter((e) => e.section === 'main')
   const curve: CurveBucket[] = Array.from({ length: MAX_CURVE_BUCKET + 1 }, (_, mv) => ({
     mv: mv === MAX_CURVE_BUCKET ? `${mv}+` : String(mv),
     creatures: 0,
@@ -85,7 +93,11 @@ export function computeStats(entries: ResolvedEntry[]): DeckStats {
 
     if (isLand(card)) {
       lands += quantity
-      for (const c of card.produced_mana ?? []) if (c in sources) sources[c as Color] += quantity
+      for (const c of card.produced_mana ?? []) {
+        if (!(c in sources)) continue
+        if (identity && !identity.includes(c as Color)) continue
+        sources[c as Color] += quantity
+      }
       continue
     }
 

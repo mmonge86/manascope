@@ -20,7 +20,13 @@ const KEEP_MIN = 2
 const KEEP_MAX = 4
 const TURNS = [1, 2, 3, 4, 5, 6]
 
-export function OpeningHand({ stats }: { stats: DeckStats }) {
+export function OpeningHand({
+  stats,
+  multiplayer = false,
+}: {
+  stats: DeckStats
+  multiplayer?: boolean
+}) {
   const N = stats.totalCards
   const K = stats.lands
   const dist = distribution(N, K, HAND).map((p, lands) => ({
@@ -31,7 +37,15 @@ export function OpeningHand({ stats }: { stats: DeckStats }) {
   const keepable = dist.filter((d) => d.keep).reduce((a, d) => a + d.p, 0)
 
   return (
-    <Zone title="Opening hand" note={`Hypergeometric odds with ${K} lands in ${N} cards.`}>
+    <Zone
+      title="Opening hand"
+      note={
+        `Hypergeometric odds with ${K} lands in ${N} cards.` +
+        (multiplayer
+          ? ' In multiplayer Commander nobody skips their first draw: read On the draw.'
+          : '')
+      }
+    >
       <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="min-w-0">
           <p className="text-sm text-lichen">

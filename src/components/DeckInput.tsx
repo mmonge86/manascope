@@ -1,4 +1,4 @@
-import { SAMPLE_DECK } from '../lib/sampleDeck'
+import { COMMANDER_SAMPLE_DECK, SAMPLE_DECK } from '../lib/sampleDeck'
 import { Zone } from './Zone'
 
 interface Props {
@@ -40,13 +40,23 @@ export function DeckInput({ value, onChange, onAnalyze, loading }: Props) {
         >
           {loading ? 'Fetching cards from Scryfall…' : 'Analyze deck'}
         </button>
-        <button
-          type="button"
-          onClick={() => onChange(SAMPLE_DECK)}
-          className="mt-1 min-h-11 text-lichen underline underline-offset-[3px] hover:text-bone"
-        >
-          Load the sample deck
-        </button>
+        <p className="mt-2 text-center text-sm text-lichen">Or load a sample deck:</p>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => onChange(SAMPLE_DECK)}
+            className="min-h-11 text-lichen underline underline-offset-[3px] hover:text-bone"
+          >
+            Modern Burn
+          </button>
+          <button
+            type="button"
+            onClick={() => onChange(COMMANDER_SAMPLE_DECK)}
+            className="min-h-11 text-lichen underline underline-offset-[3px] hover:text-bone"
+          >
+            Commander
+          </button>
+        </div>
       </form>
     </Zone>
   )

@@ -50,3 +50,26 @@ describe('parseDecklist', () => {
     ])
   })
 })
+
+describe('commander markers', () => {
+  it('reads TappedOut *CMDR* and Archidekt [Commander] markers', () => {
+    const entries = parseDecklist(
+      "1x Krenko, Mob Boss *CMDR*\n1x Atraxa, Praetors' Voice (cm2) 10 [Commander{top}]\n1x Sol Ring (c21) 263 *F* [Ramp]",
+    )
+    expect(entries).toEqual([
+      { name: 'Krenko, Mob Boss', quantity: 1, section: 'commander' },
+      { name: "Atraxa, Praetors' Voice", quantity: 1, section: 'commander' },
+      { name: 'Sol Ring', quantity: 1, section: 'main' },
+    ])
+  })
+
+  it('sends Archidekt [Sideboard] to the sideboard and skips the Maybeboard', () => {
+    const entries = parseDecklist(
+      '1x Duress [Sideboard]\n1x Opt [Maybeboard{noDeck}{noPrice},Draw]\n1x Shock ^Have,#37d67a^',
+    )
+    expect(entries).toEqual([
+      { name: 'Duress', quantity: 1, section: 'sideboard' },
+      { name: 'Shock', quantity: 1, section: 'main' },
+    ])
+  })
+})
