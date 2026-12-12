@@ -7,10 +7,14 @@ const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
 
 await page.goto(url)
-await page.getByRole('button', { name: 'Sample deck' }).click()
-await page.getByRole('button', { name: 'Analyze' }).click()
+await page.getByRole('button', { name: 'Load the sample deck' }).click()
+await page.getByRole('button', { name: 'Analyze deck' }).click()
 await page.locator('.recharts-wrapper').first().waitFor()
+// Card images are lazy-loaded: bring the stacks into view so they load, then wait for them.
+await page.locator('.deck-card').last().scrollIntoViewIfNeeded()
 await page.waitForLoadState('networkidle')
+await page.waitForFunction(() => [...document.querySelectorAll('.deck-card img')].every((img) => img.complete))
+await page.evaluate(() => window.scrollTo(0, 0))
 // Let chart animations finish.
 await page.waitForTimeout(1500)
 

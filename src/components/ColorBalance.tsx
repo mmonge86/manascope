@@ -1,9 +1,7 @@
 import type { DeckStats } from '../lib/stats'
-import { ManaSymbol } from './ManaCost'
-import { Legend, Panel } from './Panel'
-
-const PIPS = 'var(--series-1)'
-const SOURCES = 'var(--series-2)'
+import { AETHER, BRASS } from './chartTheme'
+import { ManaSymbol } from './ManaSymbol'
+import { Legend, Zone } from './Zone'
 
 const COLOR_NAMES = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' } as const
 
@@ -11,64 +9,67 @@ export function ColorBalance({ stats }: { stats: DeckStats }) {
   const totalPips = stats.colors.reduce((a, c) => a + c.pips, 0)
   if (!stats.colors.length) {
     return (
-      <Panel title="Color balance">
-        <p className="text-sm text-[var(--text-secondary)]">Colorless deck.</p>
-      </Panel>
+      <Zone title="Color balance">
+        <p className="text-lichen">This deck is colorless, so there is nothing to balance.</p>
+      </Zone>
     )
   }
   return (
-    <Panel
+    <Zone
       title="Color balance"
-      subtitle="Share of mana symbols each color demands vs. share of lands that produce it"
+      note="How much of the deck's mana each color asks for, against how many lands can make it."
     >
-      <Legend
-        items={[
-          { label: 'Demand (symbols)', color: PIPS },
-          { label: 'Sources (lands)', color: SOURCES },
-        ]}
-      />
-      <ul className="mt-4 flex flex-col gap-4">
+      <ul className="flex flex-col gap-5">
         {stats.colors.map((c) => {
           const demand = totalPips ? c.pips / totalPips : 0
           const supply = stats.lands ? c.sources / stats.lands : 0
           return (
-            <li key={c.color} className="grid grid-cols-[88px_1fr] items-center gap-3">
-              <span className="flex items-center gap-2 text-sm">
-                <ManaSymbol symbol={c.color} size={18} />
+            <li
+              key={c.color}
+              className="grid items-center gap-x-4 gap-y-2 sm:grid-cols-[96px_minmax(0,1fr)]"
+            >
+              <span className="flex items-center gap-2.5">
+                <ManaSymbol symbol={c.color} size={22} />
                 {COLOR_NAMES[c.color]}
               </span>
-              <div className="flex flex-col gap-1.5">
-                <Bar
+              <div className="flex min-w-0 flex-col gap-2">
+                <Meter
                   value={demand}
-                  color={PIPS}
-                  label={`${c.pips} symbols · ${(demand * 100).toFixed(0)}%`}
+                  color={AETHER}
+                  label={`${c.pips} symbols, ${Math.round(demand * 100)}%`}
                 />
-                <Bar
+                <Meter
                   value={supply}
-                  color={SOURCES}
-                  label={`${c.sources} of ${stats.lands} lands · ${(supply * 100).toFixed(0)}%`}
+                  color={BRASS}
+                  label={`${c.sources} of ${stats.lands} lands, ${Math.round(supply * 100)}%`}
                 />
               </div>
             </li>
           )
         })}
       </ul>
-    </Panel>
+      <div className="mt-5">
+        <Legend
+          items={[
+            { label: 'Demand: mana symbols', color: AETHER },
+            { label: 'Sources: lands', color: BRASS },
+          ]}
+        />
+      </div>
+    </Zone>
   )
 }
 
-function Bar({ value, color, label }: { value: number; color: string; label: string }) {
+function Meter({ value, color, label }: { value: number; color: string; label: string }) {
   return (
-    <div className="flex items-center gap-2" title={label}>
-      <div className="h-2 flex-1 rounded-full bg-neutral-800">
+    <div className="grid grid-cols-[minmax(0,1fr)_9.5rem] items-center gap-3">
+      <div className="h-2.5 rounded-full bg-well">
         <div
-          className="h-2 rounded-full"
+          className="h-2.5 rounded-full"
           style={{ width: `${Math.min(value, 1) * 100}%`, background: color }}
         />
       </div>
-      <span className="w-40 shrink-0 text-xs tabular-nums text-[var(--text-secondary)]">
-        {label}
-      </span>
+      <span className="text-sm tabular-nums">{label}</span>
     </div>
   )
 }

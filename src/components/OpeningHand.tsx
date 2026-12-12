@@ -12,7 +12,8 @@ import { atLeast, cardsSeen, distribution } from '../lib/hypergeometric'
 import type { DeckStats } from '../lib/stats'
 import { TooltipBox } from './ChartTooltip'
 import { pct } from '../lib/format'
-import { Panel } from './Panel'
+import { AETHER, axisTick, gridStroke, hoverCursor } from './chartTheme'
+import { Zone } from './Zone'
 
 const HAND = 7
 const KEEP_MIN = 2
@@ -30,34 +31,28 @@ export function OpeningHand({ stats }: { stats: DeckStats }) {
   const keepable = dist.filter((d) => d.keep).reduce((a, d) => a + d.p, 0)
 
   return (
-    <Panel
-      title="Opening hand & land drops"
-      subtitle={`Hypergeometric odds with ${K} lands in ${N} cards`}
-    >
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div>
-          <p className="text-xs text-[var(--text-secondary)]">
-            Chance of {KEEP_MIN}–{KEEP_MAX} lands in 7 cards
+    <Zone title="Opening hand" note={`Hypergeometric odds with ${K} lands in ${N} cards.`}>
+      <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <p className="text-sm text-lichen">
+            A keepable {KEEP_MIN} to {KEEP_MAX} lands in seven cards
           </p>
-          <p className="text-3xl font-semibold tabular-nums">{pct(keepable)}</p>
-          <div className="mt-3 h-44">
+          <p className="mt-0.5 font-display text-5xl leading-none font-semibold tabular-nums">
+            {pct(keepable)}
+          </p>
+          <div className="mt-3 h-40">
             <ResponsiveContainer>
               <BarChart data={dist} margin={{ top: 8, right: 4, left: -20, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="var(--grid)" />
-                <XAxis
-                  dataKey="lands"
-                  tickLine={false}
-                  axisLine={false}
-                  tick={{ fill: 'var(--text-secondary)', fontSize: 12 }}
-                />
+                <CartesianGrid vertical={false} stroke={gridStroke} />
+                <XAxis dataKey="lands" tickLine={false} axisLine={false} tick={axisTick} />
                 <YAxis
                   tickFormatter={(v: number) => `${Math.round(v * 100)}%`}
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fill: 'var(--text-secondary)', fontSize: 12 }}
+                  tick={axisTick}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+                  cursor={hoverCursor}
                   content={({ active, payload }) => {
                     if (!active || !payload?.length) return null
                     const d = payload[0].payload as (typeof dist)[number]
@@ -71,32 +66,38 @@ export function OpeningHand({ stats }: { stats: DeckStats }) {
                 />
                 <Bar dataKey="p" radius={[4, 4, 0, 0]} maxBarSize={32}>
                   {dist.map((d) => (
-                    <Cell key={d.lands} fill="var(--series-1)" fillOpacity={d.keep ? 1 : 0.35} />
+                    <Cell key={d.lands} fill={AETHER} fillOpacity={d.keep ? 1 : 0.32} />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            X axis: lands in the opening hand. Solid bars = keepable range.
+          <p className="mt-1 text-sm text-lichen">
+            Lands in the opening seven. Solid bars are keepable.
           </p>
         </div>
 
-        <div>
-          <p className="mb-2 text-xs text-[var(--text-secondary)]">
-            Chance of hitting every land drop (at least <em>N</em> lands seen by turn <em>N</em>)
-          </p>
-          <table className="w-full text-sm tabular-nums">
-            <thead className="text-xs text-[var(--text-secondary)]">
-              <tr className="border-b border-neutral-800">
-                <th className="py-1.5 text-left font-normal">Turn</th>
-                <th className="py-1.5 text-right font-normal">On the play</th>
-                <th className="py-1.5 text-right font-normal">On the draw</th>
+        <div className="min-w-0">
+          <table className="w-full tabular-nums">
+            <caption className="pb-2 text-left text-sm text-lichen">
+              Hitting every land drop through turn <em>N</em>
+            </caption>
+            <thead className="text-sm text-lichen">
+              <tr>
+                <th scope="col" className="py-1.5 text-left font-normal">
+                  Turn
+                </th>
+                <th scope="col" className="py-1.5 text-right font-normal">
+                  On the play
+                </th>
+                <th scope="col" className="py-1.5 text-right font-normal">
+                  On the draw
+                </th>
               </tr>
             </thead>
             <tbody>
               {TURNS.map((t) => (
-                <tr key={t} className="border-b border-neutral-800/60">
+                <tr key={t} className="border-t border-lichen/25">
                   <td className="py-1.5">{t}</td>
                   <td className="py-1.5 text-right">{pct(atLeast(N, K, cardsSeen(t, true), t))}</td>
                   <td className="py-1.5 text-right">
@@ -108,6 +109,6 @@ export function OpeningHand({ stats }: { stats: DeckStats }) {
           </table>
         </div>
       </div>
-    </Panel>
+    </Zone>
   )
 }

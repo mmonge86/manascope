@@ -1,38 +1,26 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { CurveBucket } from '../lib/stats'
 import { TooltipBox } from './ChartTooltip'
-import { Legend, Panel } from './Panel'
-
-const CREATURES = 'var(--series-1)'
-const OTHER = 'var(--series-2)'
+import { AETHER, BRASS, FELT, axisTick, gridStroke, hoverCursor } from './chartTheme'
+import { Legend, Zone } from './Zone'
 
 export function ManaCurveChart({ curve }: { curve: CurveBucket[] }) {
   return (
-    <Panel title="Mana curve" subtitle="Nonland cards by mana value">
+    <Zone title="Mana curve" note="Nonland cards by mana value.">
       <Legend
         items={[
-          { label: 'Creatures', color: CREATURES },
-          { label: 'Other spells', color: OTHER },
+          { label: 'Creatures', color: AETHER },
+          { label: 'Other spells', color: BRASS },
         ]}
       />
       <div className="mt-3 h-56">
         <ResponsiveContainer>
           <BarChart data={curve} margin={{ top: 8, right: 4, left: -20, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke="var(--grid)" />
-            <XAxis
-              dataKey="mv"
-              tickLine={false}
-              axisLine={false}
-              tick={{ fill: 'var(--text-secondary)', fontSize: 12 }}
-            />
-            <YAxis
-              allowDecimals={false}
-              tickLine={false}
-              axisLine={false}
-              tick={{ fill: 'var(--text-secondary)', fontSize: 12 }}
-            />
+            <CartesianGrid vertical={false} stroke={gridStroke} />
+            <XAxis dataKey="mv" tickLine={false} axisLine={false} tick={axisTick} />
+            <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={axisTick} />
             <Tooltip
-              cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+              cursor={hoverCursor}
               content={({ active, payload, label }) => {
                 if (!active || !payload?.length) return null
                 const d = payload[0].payload as CurveBucket
@@ -40,8 +28,8 @@ export function ManaCurveChart({ curve }: { curve: CurveBucket[] }) {
                   <TooltipBox
                     title={`Mana value ${label}`}
                     rows={[
-                      { label: 'Creatures', value: d.creatures, color: CREATURES },
-                      { label: 'Other', value: d.other, color: OTHER },
+                      { label: 'Creatures', value: d.creatures, color: AETHER },
+                      { label: 'Other spells', value: d.other, color: BRASS },
                       { label: 'Total', value: d.creatures + d.other },
                     ]}
                   />
@@ -51,16 +39,16 @@ export function ManaCurveChart({ curve }: { curve: CurveBucket[] }) {
             <Bar
               dataKey="creatures"
               stackId="mv"
-              fill={CREATURES}
-              stroke="var(--surface-1)"
+              fill={AETHER}
+              stroke={FELT}
               strokeWidth={2}
               maxBarSize={36}
             />
             <Bar
               dataKey="other"
               stackId="mv"
-              fill={OTHER}
-              stroke="var(--surface-1)"
+              fill={BRASS}
+              stroke={FELT}
               strokeWidth={2}
               radius={[4, 4, 0, 0]}
               maxBarSize={36}
@@ -68,6 +56,6 @@ export function ManaCurveChart({ curve }: { curve: CurveBucket[] }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </Panel>
+    </Zone>
   )
 }

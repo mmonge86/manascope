@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { CardList } from './components/CardList'
+import { CardStacks } from './components/CardStacks'
 import { ColorBalance } from './components/ColorBalance'
 import { DeckInput } from './components/DeckInput'
+import { DeckLedger } from './components/DeckLedger'
 import { DrawCalculator } from './components/DrawCalculator'
 import { ManaCurveChart } from './components/ManaCurveChart'
+import { Notice } from './components/Notice'
 import { OpeningHand } from './components/OpeningHand'
-import { StatTiles } from './components/StatTiles'
 import { useDeckAnalysis } from './hooks/useDeckAnalysis'
 import { parseDecklist, type DeckEntry } from './lib/decklist'
 
@@ -20,19 +21,21 @@ export default function App() {
     localStorage.setItem(STORAGE_KEY, text)
   }, [text])
 
+  const missing = analysis?.missing ?? []
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <header className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight">
-          Mana<span className="text-[var(--series-1)]">scope</span>
+    <div className="mx-auto max-w-[1320px] px-4.5 pt-7 pb-10 sm:px-8 lg:px-12 lg:pt-11 lg:pb-14">
+      <header className="mb-9 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 lg:mb-10">
+        <h1 className="font-display text-[2.75rem] leading-none font-bold tracking-[-0.01em] lg:text-[3.5rem]">
+          Manascope
         </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Paste a Magic: The Gathering decklist to see its mana curve, color balance and draw odds.
+        <p className="max-w-[46ch] text-lichen lg:text-base">
+          Paste a decklist. See its curve, its colors and the odds of every draw.
         </p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
-        <aside className="lg:sticky lg:top-6 lg:self-start">
+      <div className="grid gap-9 lg:grid-cols-[330px_minmax(0,1fr)] lg:items-start lg:gap-10">
+        <aside className="lg:sticky lg:top-8">
           <DeckInput
             value={text}
             onChange={setText}
@@ -41,32 +44,31 @@ export default function App() {
           />
         </aside>
 
-        <main className="flex min-w-0 flex-col gap-6">
+        <main className="flex min-w-0 flex-col gap-9 lg:gap-10">
           {error && (
-            <p
-              role="alert"
-              className="rounded-lg border border-red-900 bg-red-950/40 p-3 text-sm text-red-200"
-            >
-              Could not reach Scryfall: {error.message}
-            </p>
+            <Notice role="alert">
+              Scryfall didn't answer ({error.message}). Check your connection and analyze the deck
+              again.
+            </Notice>
           )}
-          {analysis?.missing.length ? (
-            <p
-              role="status"
-              className="rounded-lg border border-amber-900 bg-amber-950/40 p-3 text-sm text-amber-200"
-            >
-              ⚠ Not found: {analysis.missing.map((m) => m.name).join(', ')}
-            </p>
-          ) : null}
+          {missing.length > 0 && (
+            <Notice role="status">
+              <strong>{missing.map((m) => m.name).join(', ')}</strong>{' '}
+              {missing.length === 1
+                ? "isn't on Scryfall under that name"
+                : "aren't on Scryfall under those names"}
+              . Check the spelling, or try the name of the card's front face.
+            </Notice>
+          )}
 
           {analysis && analysis.stats.totalCards > 0 ? (
             <>
-              <StatTiles stats={analysis.stats} />
-              <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <DeckLedger stats={analysis.stats} />
+              <div className="grid gap-9 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-8">
                 <ManaCurveChart curve={analysis.stats.curve} />
                 <ColorBalance stats={analysis.stats} />
               </div>
-              <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              <div className="grid gap-9 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] xl:gap-8">
                 <OpeningHand stats={analysis.stats} />
                 <DrawCalculator
                   key={analysis.resolved.map((e) => e.name).join()}
@@ -74,21 +76,24 @@ export default function App() {
                   stats={analysis.stats}
                 />
               </div>
-              <CardList entries={analysis.resolved} />
+              <CardStacks entries={analysis.resolved} />
             </>
           ) : (
             !isFetching && (
-              <div className="grid h-80 place-items-center rounded-xl border border-dashed border-neutral-800 text-sm text-[var(--text-secondary)]">
-                Paste a decklist or load the sample deck to get started.
+              <div className="grid min-h-80 place-items-center rounded-[18px] border-[1.5px] border-dashed border-lichen/50 p-8 text-center text-lichen">
+                <p className="max-w-[36ch]">
+                  Your deck goes here. Paste a decklist into the library, or load the sample deck,
+                  then analyze it.
+                </p>
               </div>
             )
           )}
         </main>
       </div>
 
-      <footer className="mt-12 text-xs text-[var(--text-secondary)]">
+      <footer className="mt-14 max-w-[90ch] text-sm text-lichen">
         Card data and images from{' '}
-        <a className="underline" href="https://scryfall.com">
+        <a className="underline underline-offset-[3px] hover:text-bone" href="https://scryfall.com">
           Scryfall
         </a>
         . Manascope is unofficial Fan Content permitted under the Fan Content Policy. Not
